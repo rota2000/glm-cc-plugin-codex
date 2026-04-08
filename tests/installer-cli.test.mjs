@@ -559,7 +559,7 @@ afterEach(() => {
 });
 
 describe("installer-cli", () => {
-  it("installs into ~/.codex/plugins/cc and registers the plugin in the personal marketplace", () => {
+  it("installs into ~/.codex/plugins/glm-cc and registers the plugin in the personal marketplace", () => {
     const homeDir = makeTempHome();
     const sourceRoot = makeTempSource();
     const fakeCodex = createFakeCodex(homeDir);
@@ -572,8 +572,8 @@ describe("installer-cli", () => {
     const marketplaceFile = path.join(homeDir, ".agents", "plugins", "marketplace.json");
     const configFile = path.join(homeDir, ".codex", "config.toml");
     const hooksFile = path.join(homeDir, ".codex", "hooks.json");
-    const fallbackSkillPath = path.join(homeDir, ".codex", "skills", "cc-review", "SKILL.md");
-    const fallbackPromptPath = path.join(homeDir, ".codex", "prompts", "cc-review.md");
+    const fallbackSkillPath = path.join(homeDir, ".codex", "skills", "glm-cc-review", "SKILL.md");
+    const fallbackPromptPath = path.join(homeDir, ".codex", "prompts", "glm-glm-cc-review.md");
 
     assert.ok(fs.existsSync(path.join(installDir, "scripts", "installer-cli.mjs")));
     assert.ok(fs.existsSync(path.join(cacheDir, "skills", "review", "SKILL.md")));
@@ -582,10 +582,10 @@ describe("installer-cli", () => {
 
     const marketplace = JSON.parse(fs.readFileSync(marketplaceFile, "utf8"));
     assert.equal(marketplace.plugins[0].name, "cc");
-    assert.equal(marketplace.plugins[0].source.path, "./.codex/plugins/cc");
+    assert.equal(marketplace.plugins[0].source.path, "./.codex/plugins/glm-cc");
 
     const config = fs.readFileSync(configFile, "utf8");
-    assert.match(config, /\[plugins\."cc@local-plugins"\]/);
+    assert.match(config, /\[plugins\."glm-cc@local-plugins"\]/);
     assert.match(config, /enabled = true/);
     assert.match(config, /\[features\]/);
     assert.match(config, /codex_hooks = true/);
@@ -632,8 +632,8 @@ describe("installer-cli", () => {
 
     const installDir = path.join(homeDir, ".codex", "plugins", "cc");
     const cacheDir = path.join(homeDir, ".codex", "plugins", "cache", "local-plugins", "cc", "local");
-    const fallbackSkillPath = path.join(homeDir, ".codex", "skills", "cc-review", "SKILL.md");
-    const fallbackPromptPath = path.join(homeDir, ".codex", "prompts", "cc-review.md");
+    const fallbackSkillPath = path.join(homeDir, ".codex", "skills", "glm-cc-review", "SKILL.md");
+    const fallbackPromptPath = path.join(homeDir, ".codex", "prompts", "glm-glm-cc-review.md");
     const configFile = path.join(homeDir, ".codex", "config.toml");
     const hooksFile = path.join(homeDir, ".codex", "hooks.json");
     const config = fs.readFileSync(configFile, "utf8");
@@ -641,13 +641,13 @@ describe("installer-cli", () => {
 
     assert.ok(fs.existsSync(path.join(installDir, "scripts", "installer-cli.mjs")));
     assert.ok(fs.existsSync(hooksFile), "fallback install should still install managed hooks");
-    assert.match(config, /\[plugins\."cc@local-plugins"\]/);
+    assert.match(config, /\[plugins\."glm-cc@local-plugins"\]/);
     assert.match(config, /enabled = true/);
     assert.ok(!fs.existsSync(cacheDir), "fallback install should still avoid relying on the Codex cache path");
     assert.ok(fs.existsSync(fallbackSkillPath), "fallback install should expose a Codex-native skill wrapper");
     assert.ok(fs.existsSync(fallbackPromptPath), "fallback install should expose a matching prompt wrapper");
     assert.match(fs.readFileSync(fallbackSkillPath, "utf8"), /^---\nname: cc:review\n/m);
-    assert.match(fs.readFileSync(fallbackPromptPath, "utf8"), /Use the \$cc:review skill/);
+    assert.match(fs.readFileSync(fallbackPromptPath, "utf8"), /Use the \$glm-cc:review skill/);
     assert.ok(
       requests.some((request) => request.method === "plugin/install"),
       "fallback install should still try plugin/install first"
@@ -664,7 +664,7 @@ describe("installer-cli", () => {
     const result = runInstaller("install", homeDir, sourceRoot, fakeCodex.env);
 
     const installDir = path.join(homeDir, ".codex", "plugins", "cc");
-    const fallbackSkillPath = path.join(homeDir, ".codex", "skills", "cc-review", "SKILL.md");
+    const fallbackSkillPath = path.join(homeDir, ".codex", "skills", "glm-cc-review", "SKILL.md");
     const configFile = path.join(homeDir, ".codex", "config.toml");
     const hooksFile = path.join(homeDir, ".codex", "hooks.json");
     const config = fs.readFileSync(configFile, "utf8");
@@ -672,7 +672,7 @@ describe("installer-cli", () => {
 
     assert.ok(fs.existsSync(path.join(installDir, "scripts", "installer-cli.mjs")));
     assert.ok(fs.existsSync(hooksFile), "timeout fallback install should still install managed hooks");
-    assert.match(config, /\[plugins\."cc@local-plugins"\]/);
+    assert.match(config, /\[plugins\."glm-cc@local-plugins"\]/);
     assert.match(config, /enabled = true/);
     assert.ok(fs.existsSync(fallbackSkillPath), "timeout fallback should also install skill wrappers");
     assert.ok(
@@ -689,8 +689,8 @@ describe("installer-cli", () => {
     const fakeCodex = createFakeCodex(homeDir);
     copyFixture(sourceRoot);
 
-    const staleSkillPath = path.join(homeDir, ".codex", "skills", "cc-review", "SKILL.md");
-    const stalePromptPath = path.join(homeDir, ".codex", "prompts", "cc-review.md");
+    const staleSkillPath = path.join(homeDir, ".codex", "skills", "glm-cc-review", "SKILL.md");
+    const stalePromptPath = path.join(homeDir, ".codex", "prompts", "glm-glm-cc-review.md");
     const unrelatedSkillPath = path.join(homeDir, ".codex", "skills", "keep-me", "SKILL.md");
 
     fs.mkdirSync(path.dirname(staleSkillPath), { recursive: true });
@@ -785,7 +785,7 @@ describe("installer-cli", () => {
     assert.equal(marketplace.plugins.length, 1);
     assert.equal(marketplace.plugins[0].name, "other");
     assert.match(config, /\[plugins\."github@openai-curated"\]/);
-    assert.doesNotMatch(config, /\[plugins\."cc@local-plugins"\]/);
+    assert.doesNotMatch(config, /\[plugins\."glm-cc@local-plugins"\]/);
     assert.equal(hooks.hooks.SessionStart[0].hooks[0].command, "echo custom-hook");
   });
 
@@ -819,8 +819,8 @@ describe("installer-cli", () => {
     const cacheDir = path.join(codexDir, "plugins", "cache", "local-plugins", "cc", "local");
     const configFile = path.join(codexDir, "config.toml");
     const hooksFile = path.join(codexDir, "hooks.json");
-    const fallbackSkillPath = path.join(codexDir, "skills", "cc-review", "SKILL.md");
-    const fallbackPromptPath = path.join(codexDir, "prompts", "cc-review.md");
+    const fallbackSkillPath = path.join(codexDir, "skills", "glm-cc-review", "SKILL.md");
+    const fallbackPromptPath = path.join(codexDir, "prompts", "glm-glm-cc-review.md");
 
     fs.mkdirSync(path.dirname(fallbackSkillPath), { recursive: true });
     fs.writeFileSync(fallbackSkillPath, "stale fallback skill\n", "utf8");
@@ -831,7 +831,7 @@ describe("installer-cli", () => {
       configFile,
       fs
         .readFileSync(configFile, "utf8")
-        .replace(/\n?\[plugins\."cc@local-plugins"\][\s\S]*?(?=\n\[|$)/, "\n"),
+        .replace(/\n?\[plugins\."glm-cc@local-plugins"\][\s\S]*?(?=\n\[|$)/, "\n"),
       "utf8"
     );
     fs.rmSync(cacheDir, { recursive: true, force: true });
@@ -951,7 +951,7 @@ describe("installer-cli", () => {
       "installer should not duplicate marketplace registrations across install/update runs"
     );
     assert.equal(
-      countOccurrences(config, /\[plugins\."cc@local-plugins"\]/g),
+      countOccurrences(config, /\[plugins\."glm-cc@local-plugins"\]/g),
       1,
       "installer should keep exactly one local plugin enablement block"
     );
@@ -999,7 +999,7 @@ describe("installer-cli", () => {
     const config = fs.readFileSync(configFile, "utf8");
     assert.ok(!fs.existsSync(installDir), "shell uninstall should remove the installed plugin copy");
     assert.ok(!fs.existsSync(cacheDir), "shell uninstall should remove the warmed local plugin cache");
-    assert.doesNotMatch(config, /\[plugins\."cc@local-plugins"\]/);
+    assert.doesNotMatch(config, /\[plugins\."glm-cc@local-plugins"\]/);
     if (fs.existsSync(marketplaceFile)) {
       const marketplace = JSON.parse(fs.readFileSync(marketplaceFile, "utf8"));
       assert.equal(

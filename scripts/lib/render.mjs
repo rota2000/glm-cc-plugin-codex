@@ -114,7 +114,7 @@ function formatClaudeResumeCommand(job) {
 }
 
 function formatClaudeSkillCommand(skill, jobId = null) {
-  return jobId ? `$cc:${skill} ${jobId}` : `$cc:${skill}`;
+  return jobId ? `$glm-cc:${skill} ${jobId}` : `$glm-cc:${skill}`;
 }
 
 function formatMarkdownLink(label, target) {
@@ -215,14 +215,14 @@ function appendReasoningSection(lines, reasoningSummary) {
 
 export function renderSetupReport(report) {
   const lines = [
-    "# Claude Code Setup",
+    "# GLM-CC Setup",
     "",
     `Status: ${report.ready ? "ready" : "needs attention"}`,
     "",
     "Checks:",
     `- node: ${report.node.detail}`,
-    `- claude: ${report.claude.detail}`,
-    `- auth: ${report.auth.detail}`,
+    `- claude cli: ${report.claude.detail}`,
+    `- zai env: ${report.auth.detail}`,
     `- hooks: ${report.hooks.detail}`,
     `- review gate: ${report.reviewGateEnabled ? "enabled" : "disabled"}`,
     "",
@@ -243,17 +243,17 @@ export function renderReviewResult(parsedResult, meta) {
   if (!parsedResult.parsed) {
     if (parsedResult.rawOutput) {
       // Claude responded in natural language — show it directly instead of as an error
-      const lines = [`# Claude Code ${meta.reviewLabel}`, "", `Target: ${meta.targetLabel}`, "", parsedResult.rawOutput];
+      const lines = [`# GLM-CC ${meta.reviewLabel}`, "", `Target: ${meta.targetLabel}`, "", parsedResult.rawOutput];
       appendReasoningSection(lines, meta.reasoningSummary ?? parsedResult.reasoningSummary);
       return `${lines.join("\n").trimEnd()}\n`;
     }
-    const lines = [`# Claude Code ${meta.reviewLabel}`, "", "Claude Code did not return output.", "", `- Error: ${parsedResult.parseError}`];
+    const lines = [`# GLM-CC ${meta.reviewLabel}`, "", "GLM-CC did not return output.", "", `- Error: ${parsedResult.parseError}`];
     return `${lines.join("\n").trimEnd()}\n`;
   }
 
   const validationError = validateReviewResultShape(parsedResult.parsed);
   if (validationError) {
-    const lines = [`# Claude Code ${meta.reviewLabel}`, "", `Target: ${meta.targetLabel}`, "Claude Code returned JSON with an unexpected review shape.", "", `- Validation error: ${validationError}`];
+    const lines = [`# GLM-CC ${meta.reviewLabel}`, "", `Target: ${meta.targetLabel}`, "GLM-CC returned JSON with an unexpected review shape.", "", `- Validation error: ${validationError}`];
     if (parsedResult.rawOutput) lines.push("", "Raw final message:", "", "```text", parsedResult.rawOutput, "```");
     appendReasoningSection(lines, meta.reasoningSummary ?? parsedResult.reasoningSummary);
     return `${lines.join("\n").trimEnd()}\n`;
@@ -261,7 +261,7 @@ export function renderReviewResult(parsedResult, meta) {
 
   const data = normalizeReviewResultData(parsedResult.parsed);
   const findings = [...data.findings].sort((a, b) => severityRank(a.severity) - severityRank(b.severity));
-  const lines = [`# Claude Code ${meta.reviewLabel}`, "", `Target: ${meta.targetLabel}`, `Verdict: ${data.verdict}`, "", data.summary, ""];
+  const lines = [`# GLM-CC ${meta.reviewLabel}`, "", `Target: ${meta.targetLabel}`, `Verdict: ${data.verdict}`, "", data.summary, ""];
   if (findings.length === 0) {
     lines.push("No material findings.");
   } else {
@@ -284,18 +284,18 @@ export function renderReviewResult(parsedResult, meta) {
 export function renderTaskResult(parsedResult) {
   const rawOutput = typeof parsedResult?.rawOutput === "string" ? parsedResult.rawOutput : "";
   if (rawOutput) return rawOutput.endsWith("\n") ? rawOutput : `${rawOutput}\n`;
-  const message = String(parsedResult?.failureMessage ?? "").trim() || "Claude Code did not return a final message.";
+  const message = String(parsedResult?.failureMessage ?? "").trim() || "GLM-CC did not return a final message.";
   return `${message}\n`;
 }
 
 export function renderStatusReport(report) {
   const rows = collectStatusRows(report).slice(0, 15);
-  if (rows.length === 0) return "No Claude Code jobs recorded yet.\n";
+  if (rows.length === 0) return "No GLM-CC jobs recorded yet.\n";
   return renderStatusTable(rows);
 }
 
 export function renderJobStatusReport(job) {
-  const lines = ["# Claude Code Job Status", "", "| Field | Value |", "| --- | --- |"];
+  const lines = ["# GLM-CC Job Status", "", "| Field | Value |", "| --- | --- |"];
   pushKeyValueTableRow(lines, "Job", `\`${job.id}\``, { raw: true });
   pushKeyValueTableRow(lines, "Kind", job.kindLabel ?? job.kind ?? "");
   pushKeyValueTableRow(lines, "Title", job.title ?? "");
@@ -306,7 +306,7 @@ export function renderJobStatusReport(job) {
   pushKeyValueTableRow(lines, "Ended", job.completedAt ?? "");
   if (isPendingJob(job)) pushKeyValueTableRow(lines, "Elapsed", job.elapsed ?? "");
   else pushKeyValueTableRow(lines, "Duration", job.duration ?? job.elapsed ?? "");
-  if (job.sessionId) pushKeyValueTableRow(lines, "Claude Code session", `\`${job.sessionId}\``, { raw: true });
+  if (job.sessionId) pushKeyValueTableRow(lines, "Claude session", `\`${job.sessionId}\``, { raw: true });
   const resumeCmd = formatClaudeResumeCommand(job);
   if (resumeCmd) pushKeyValueTableRow(lines, "Resume", `\`${resumeCmd}\``, { raw: true });
   const logLink = formatLogFileLink(job.logFile);
@@ -335,16 +335,16 @@ export function renderStoredJobResult(job, storedJob) {
   );
   if (recoveredStructuredOutput) {
     if (!sessionId) return recoveredStructuredOutput;
-    return `${recoveredStructuredOutput}\nClaude Code session: ${sessionId}\nResume: ${resumeCmd}\n`;
+    return `${recoveredStructuredOutput}\nClaude session: ${sessionId}\nResume: ${resumeCmd}\n`;
   }
   const storedOutput = normalizeStoredOutput(getStoredJobOutput(storedJob));
   if (storedOutput) {
     const output = storedOutput;
     if (!sessionId) return output;
-    return `${output}\nClaude Code session: ${sessionId}\nResume: ${resumeCmd}\n`;
+    return `${output}\nClaude session: ${sessionId}\nResume: ${resumeCmd}\n`;
   }
-  const lines = [`# ${job.title ?? "Claude Code Result"}`, "", `Job: ${job.id}`, `Status: ${job.status}`];
-  if (sessionId) { lines.push(`Claude Code session: ${sessionId}`); lines.push(`Resume: ${resumeCmd}`); }
+  const lines = [`# ${job.title ?? "GLM-CC Result"}`, "", `Job: ${job.id}`, `Status: ${job.status}`];
+  if (sessionId) { lines.push(`Claude session: ${sessionId}`); lines.push(`Resume: ${resumeCmd}`); }
   if (job.summary) lines.push(`Summary: ${job.summary}`);
   if (job.errorMessage) lines.push("", job.errorMessage);
   else if (storedJob?.errorMessage) lines.push("", storedJob.errorMessage);
@@ -353,10 +353,10 @@ export function renderStoredJobResult(job, storedJob) {
 }
 
 export function renderCancelReport(job) {
-  const lines = ["# Claude Code Cancel", "", `Cancelled ${job.id}.`, ""];
+  const lines = ["# GLM-CC Cancel", "", `Cancelled ${job.id}.`, ""];
   if (job.title) lines.push(`- Title: ${job.title}`);
   if (job.summary) lines.push(`- Summary: ${job.summary}`);
   if (job.status === "cancel_failed") lines.push(`- Warning: Process group may still be alive. Manual cleanup: kill -9 -${job.pgid ?? job.pid}`);
-  lines.push("- Check `$cc:status` for the updated queue.");
+  lines.push("- Check `$glm-cc:status` for the updated queue.");
   return `${lines.join("\n").trimEnd()}\n`;
 }

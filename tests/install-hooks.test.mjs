@@ -169,7 +169,7 @@ describe("install-hooks.mjs", () => {
     );
     fs.writeFileSync(
       path.join(homeDir, ".codex", "config.toml"),
-      '[plugins."cc@local-plugins"]\nenabled = true\n',
+      '[plugins."glm-cc@local-plugins"]\nenabled = true\n',
       "utf8"
     );
 

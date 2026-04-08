@@ -3,7 +3,7 @@ name: adversarial-review
 description: 'Run a design-challenging Claude Code review of local git changes in this repository. Args: --wait, --background, --base <ref>, --scope <auto|working-tree|branch>, --model <model>, [focus text]. Use when the user wants stronger scrutiny, tradeoff analysis, or custom review focus text.'
 ---
 
-# Claude Code Adversarial Review
+# GLM-CC Adversarial Review
 
 Use this skill when the user wants Claude Code to challenge the implementation approach, design choices, assumptions, or tradeoffs in this repository.
 
@@ -19,7 +19,7 @@ Rules:
 - This skill is review-only. Do not fix issues, apply patches, or suggest that you are about to make changes.
 - Before launching the review, stay in read-only inspection mode: inspect git status and diff stats only, then ask at most one user question about whether to wait or run in background.
 - Preserve the user's scope flags and custom focus text exactly.
-- Use the same review target selection as `$cc:review`.
+- Use the same review target selection as `$glm-cc:review`.
 
 Execution mode rules:
 - If the raw arguments include `--wait`, do not ask. Run in the foreground.
@@ -41,10 +41,10 @@ Argument handling:
 - Preserve the user's arguments exactly.
 - Treat `--wait` and `--background` as Codex-side execution controls only. Strip them before calling the companion command.
 - Do not weaken the adversarial framing or rewrite the user's focus text.
-- `$cc:adversarial-review` uses the same review target selection as `$cc:review`.
+- `$glm-cc:adversarial-review` uses the same review target selection as `$glm-cc:review`.
 - It supports working-tree review, branch review, and `--base <ref>`.
 - It does not support `--scope staged` or `--scope unstaged`.
-- Unlike `$cc:review`, it can still take extra focus text after the flags.
+- Unlike `$glm-cc:review`, it can still take extra focus text after the flags.
 - The companion review process itself always runs in the foreground. Background mode only changes how Codex launches that command.
 
 Foreground flow:
@@ -56,5 +56,5 @@ Foreground flow:
 Background flow:
 - Launch the same companion adversarial-review command in a Codex background command or session, but use `--view-state defer` on the companion command. Do not append `--background` to the companion command.
 - Do not wait for completion in this turn.
-- After launching, tell the user: `Claude Code adversarial review started in the background. Check $cc:status for progress.`
+- After launching, tell the user: `Claude Code adversarial review started in the background. Check $glm-cc:status for progress.`
 - Do not fix anything mentioned in the review output.

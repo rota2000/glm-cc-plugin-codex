@@ -58,7 +58,7 @@ test("rescue skill keeps --background and --wait as host-side controls only", ()
   assert.match(rescue, /Background rescue must add `--view-state defer`/i);
   assert.match(rescue, /Background: spawn the rescue subagent without waiting for it in this turn/i);
   assert.match(rescue, /The subagent still runs the companion `task` command in the foreground/i);
-  assert.match(rescue, /tell the user `Claude Code rescue started in the background\. Check \$cc:status for progress\.`/i);
+  assert.match(rescue, /tell the user `Claude Code rescue started in the background\. Check \$glm-cc:status for progress\.`/i);
 });
 
 test("rescue skill documents the experimental built-in-agent forwarding path", () => {

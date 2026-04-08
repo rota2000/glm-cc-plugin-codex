@@ -1,14 +1,14 @@
 {
-  "name": "cc",
+  "name": "glm-cc",
   "version": "1.0.3",
-  "description": "Claude Code Plugin for Codex. Delegate code reviews, investigations, and tracked tasks to Claude Code from inside Codex.",
+  "description": "GLM-aware Claude Code plugin for Codex. Delegate reviews, investigations, and tracked tasks through a Claude CLI runtime configured for Z.AI.",
   "author": {
     "name": "Sendbird, Inc.",
     "email": "jin.ku@sendbird.com",
     "url": "https://sendbird.com/"
   },
-  "homepage": "https://github.com/sendbird/cc-plugin-codex",
-  "repository": "https://github.com/sendbird/cc-plugin-codex",
+  "homepage": "https://github.com/rota2000/glm-cc-plugin-codex",
+  "repository": "https://github.com/rota2000/glm-cc-plugin-codex",
   "license": "Apache-2.0",
   "keywords": [
     "claude-code",
@@ -19,9 +19,9 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Claude Code",
-    "shortDescription": "Claude Code Plugin for Codex",
-    "longDescription": "Use Claude Code from inside Codex to run read-only reviews, adversarial design reviews, and tracked rescue tasks through a Claude-backed runtime with job status and result retrieval.",
+    "displayName": "GLM-CC",
+    "shortDescription": "GLM-aware Claude Code Plugin for Codex",
+    "longDescription": "Use a GLM-configured Claude Code runtime from inside Codex to run read-only reviews, adversarial design reviews, and tracked rescue tasks with job status and result retrieval.",
     "developerName": "Sendbird, Inc.",
     "category": "Coding",
     "capabilities": [
@@ -32,9 +32,9 @@
     "privacyPolicyURL": "https://sendbird.com/privacy-notice",
     "termsOfServiceURL": "https://sendbird.com/terms-of-service",
     "defaultPrompt": [
-      "Use Claude Code to review my current changes through $cc:review",
-      "Use Claude Code to challenge this implementation through $cc:adversarial-review",
-      "Use Claude Code to investigate and fix this issue through $cc:rescue"
+      "Use GLM-CC to review my current changes through $glm-cc:review",
+      "Use GLM-CC to challenge this implementation through $glm-cc:adversarial-review",
+      "Use GLM-CC to investigate and fix this issue through $glm-cc:rescue"
     ],
     "brandColor": "#7B39FE",
     "composerIcon": "./assets/cc-small.svg",

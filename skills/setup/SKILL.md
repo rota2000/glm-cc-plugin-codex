@@ -3,9 +3,9 @@ name: setup
 description: 'Check whether Claude Code CLI is ready in this environment and optionally toggle the stop-time review gate. Args: --enable-review-gate, --disable-review-gate. Use for installation, authentication, or review-gate setup requests.'
 ---
 
-# Claude Code Setup
+# GLM-CC Setup
 
-Use this skill when the user wants to verify Claude Code readiness or toggle the review gate.
+Use this skill when the user wants to verify GLM-CC readiness or toggle the review gate.
 
 Resolve `<plugin-root>` as two directories above this skill file.
 
@@ -28,4 +28,4 @@ Workflow:
 Output:
 - Present the final non-JSON setup output exactly as returned by the companion.
 - Use the JSON form only for branching logic such as install or auth decisions.
-- Preserve any authentication guidance if setup reports that login is still required.
+- Preserve any `~/.zai.env` guidance if setup reports that GLM credentials are still required.

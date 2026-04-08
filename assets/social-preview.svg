@@ -84,15 +84,15 @@
   <!-- Feature pills -->
   <g transform="translate(340, 545)">
     <rect width="130" height="32" rx="16" fill="#7B39FE" fill-opacity=".1" stroke="#7B39FE" stroke-opacity=".25"/>
-    <text x="65" y="21" text-anchor="middle" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="13" font-weight="500" fill="#B07BFF">$cc:review</text>
+    <text x="65" y="21" text-anchor="middle" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="13" font-weight="500" fill="#B07BFF">$glm-cc:review</text>
   </g>
   <g transform="translate(490, 545)">
     <rect width="210" height="32" rx="16" fill="#E040FB" fill-opacity=".08" stroke="#E040FB" stroke-opacity=".2"/>
-    <text x="105" y="21" text-anchor="middle" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="13" font-weight="500" fill="#E080FF">$cc:adversarial-review</text>
+    <text x="105" y="21" text-anchor="middle" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="13" font-weight="500" fill="#E080FF">$glm-cc:adversarial-review</text>
   </g>
   <g transform="translate(720, 545)">
     <rect width="130" height="32" rx="16" fill="#00BCD4" fill-opacity=".08" stroke="#00BCD4" stroke-opacity=".2"/>
-    <text x="65" y="21" text-anchor="middle" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="13" font-weight="500" fill="#4DD9E8">$cc:rescue</text>
+    <text x="65" y="21" text-anchor="middle" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="13" font-weight="500" fill="#4DD9E8">$glm-cc:rescue</text>
   </g>
 
   <!-- Bottom branding -->

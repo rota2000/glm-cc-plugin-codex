@@ -3,7 +3,7 @@ name: result
 description: 'Show the stored final output for a finished Claude Code job in this repository. Args: [job-id]. Use when the user already has, or needs, a tracked job id.'
 ---
 
-# Claude Code Result
+# GLM-CC Result
 
 Use this skill when the user wants the stored final output for a finished Claude Code job.
 

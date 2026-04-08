@@ -9,7 +9,7 @@ import path from "node:path";
 import { resolveCodexHome } from "./codex-paths.mjs";
 
 const MARKETPLACE_NAME = "local-plugins";
-const PLUGIN_NAME = "cc";
+const PLUGIN_NAME = "glm-cc";
 const HOME_DIR = os.homedir();
 const CODEX_HOME = resolveCodexHome();
 const CODEX_CONFIG_FILE = path.join(CODEX_HOME, "config.toml");
@@ -34,7 +34,7 @@ const MANAGED_WRAPPER_SKILLS = [
   "setup",
 ];
 const PLUGIN_SECTION_HEADER_PATTERN =
-  /^\[\s*plugins\s*\.\s*["']?cc@local-plugins["']?\s*\]\s*(?:#.*)?$/i;
+  /^\[\s*plugins\s*\.\s*["']?glm-cc@local-plugins["']?\s*\]\s*(?:#.*)?$/i;
 const PLUGIN_ENABLED_PATTERN = /^enabled\s*=\s*true\s*(?:#.*)?$/i;
 const TOML_SECTION_PATTERN = /^\[.*\]\s*(?:#.*)?$/;
 const TOML_ASSIGNMENT_PATTERN = /^[A-Za-z0-9_.-]+\s*=/;

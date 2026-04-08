@@ -247,16 +247,21 @@ function checkHooksStatus() {
 }
 
 function ensureClaudeReady(cwd) {
+  const claudeStatus = getClaudeAvailability(cwd);
+  if (!claudeStatus.available) {
+    throw new Error(
+      "Claude Code CLI is not installed or is missing required runtime support. Install it, then rerun `$glm-cc:setup`."
+    );
+  }
+
   const authStatus = getClaudeAuthStatus(cwd);
   if (!authStatus.available) {
     throw new Error(
-      "Claude Code CLI is not installed or is missing required runtime support. Install it, then rerun `$cc:setup`."
+      "Claude Code CLI is not installed or is missing required runtime support. Install it, then rerun `$glm-cc:setup`."
     );
   }
   if (!authStatus.loggedIn) {
-    throw new Error(
-      "Claude Code CLI is not authenticated. Run `claude auth login` and retry."
-    );
+    throw new Error(`GLM runtime is not configured. ${authStatus.detail}.`);
   }
 }
 
@@ -273,14 +278,14 @@ function buildSetupReport(cwd, actionsTaken = []) {
     nextSteps.push("Install Claude Code CLI.");
   }
   if (claudeStatus.available && !authStatus.loggedIn) {
-    nextSteps.push("Run `claude auth login`.");
+    nextSteps.push("Create `~/.zai.env` with `ZAI_API_KEY=...`.");
   }
   if (!hooksStatus.installed) {
     nextSteps.push("Run `node scripts/install-hooks.mjs` to install Codex hooks.");
   }
   if (!config.stopReviewGate) {
     nextSteps.push(
-      "Optional: run `$cc:setup --enable-review-gate` to require a fresh review before stop."
+      "Optional: run `$glm-cc:setup --enable-review-gate` to require a fresh review before stop."
     );
   }
 
@@ -407,7 +412,7 @@ async function executeReviewRun(request) {
       }
     };
     const rendered = [
-      `# Claude Code ${reviewName}`,
+      `# GLM-CC ${reviewName}`,
       "",
       `Target: ${target.label}`,
       "",
@@ -820,8 +825,8 @@ function requireTaskRequest(prompt, resumeLast) {
 function renderQueuedTaskLaunch(payload) {
   return [
     `${payload.title} started in the background as ${payload.jobId}.`,
-    `Check $cc:status ${payload.jobId} for progress.`,
-    `Use $cc:result ${payload.jobId} once it finishes.`,
+    `Check $glm-cc:status ${payload.jobId} for progress.`,
+    `Use $glm-cc:result ${payload.jobId} once it finishes.`,
     ""
   ].join("\n");
 }
@@ -1001,7 +1006,7 @@ async function resolveLatestResumableSession(cwd, options = {}) {
   );
   if (activeTask) {
     throw new Error(
-      `Task ${activeTask.id} is still running. Use $cc:status before continuing it.`
+      `Task ${activeTask.id} is still running. Use $glm-cc:status before continuing it.`
     );
   }
 

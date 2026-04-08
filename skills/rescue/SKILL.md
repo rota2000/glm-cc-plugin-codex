@@ -3,7 +3,7 @@ name: rescue
 description: 'Delegate a substantial diagnosis, implementation, or follow-up task to Claude Code through the tracked-job runtime. Args: --background, --wait, --resume, --resume-last, --fresh, --write, --model <model>, --effort <low|medium|high|max>, --prompt-file <path>, [task text]. Use for deeper work, not for standard review or quick local questions.'
 ---
 
-# Claude Code Rescue
+# GLM-CC Rescue
 
 By default, hand this skill off through Codex's built-in `default` subagent.
 Do not answer the request inline in the main Codex thread.
@@ -21,7 +21,7 @@ Raw slash-command arguments:
 Supported arguments: `--background`, `--wait`, `--resume`, `--resume-last`, `--fresh`, `--write`, `--model <model>`, `--effort <low|medium|high|max>`, `--prompt-file <path>`, plus free-text task text
 
 Main-thread routing rules:
-- If the user explicitly invoked `$cc:rescue` or `Claude Code Rescue`, do not keep the work in the main Codex thread. Delegate it.
+- If the user explicitly invoked `$glm-cc:rescue` or `Claude Code Rescue`, do not keep the work in the main Codex thread. Delegate it.
 - If the user did not supply a task, ask what Claude Code should investigate or fix.
 - Treat `--background` and `--wait` as execution controls, not task text.
 - `--background` and `--wait` are Codex-side execution controls only. Never forward either flag to `claude-companion.mjs task`.
@@ -58,7 +58,7 @@ Subagent launch:
 - Pass only the routing and task arguments that actually belong to `claude-companion.mjs task`.
 - If the free-text task begins with `/`, preserve it verbatim in the spawned subagent request. Do not strip the slash or rewrite it into a local Codex command.
 - Add the internal `--quiet-progress` flag for foreground rescue forwarding so the child subagent sees only the final companion stdout instead of streaming progress chatter.
-- Add an internal `--owner-session-id <parent-session-id>` routing flag when spawning the subagent so tracked Claude Code jobs stay attached to the user-facing parent session for `$cc:status` / `$cc:result`.
+- Add an internal `--owner-session-id <parent-session-id>` routing flag when spawning the subagent so tracked Claude Code jobs stay attached to the user-facing parent session for `$glm-cc:status` / `$glm-cc:result`.
 - Add an internal companion routing flag that reflects whether the user will see this result in the current turn:
   - Foreground rescue must add `--view-state on-success`
   - Background rescue must add `--view-state defer`
@@ -95,5 +95,5 @@ Execution:
 
 Output:
 - Foreground: return the subagent's companion stdout exactly as-is. Do not paraphrase, summarize, or add commentary before or after it.
-- Background: do not wait for the subagent output. After launching it, tell the user `Claude Code rescue started in the background. Check $cc:status for progress.` You may also mention `$cc:result` once a job finishes.
-- If the companion reports missing setup or authentication, direct the user to `$cc:setup`.
+- Background: do not wait for the subagent output. After launching it, tell the user `Claude Code rescue started in the background. Check $glm-cc:status for progress.` You may also mention `$glm-cc:result` once a job finishes.
+- If the companion reports missing setup or authentication, direct the user to `$glm-cc:setup`.

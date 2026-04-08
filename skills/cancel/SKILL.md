@@ -3,7 +3,7 @@ name: cancel
 description: 'Cancel an active tracked Claude Code job in this repository. Args: [job-id]. Use only when the user wants to stop a queued or running Claude Code job.'
 ---
 
-# Claude Code Cancel
+# GLM-CC Cancel
 
 Use this skill when the user wants to stop an active Claude Code job in this repository.
 

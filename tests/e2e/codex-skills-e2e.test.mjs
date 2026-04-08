@@ -1017,7 +1017,7 @@ function readClaudeInvocations(logFile) {
 }
 
 describe("Codex rescue-skill E2E", () => {
-  it("routes $cc:rescue through the built-in rescue subagent, the companion task runtime, and the fake Claude CLI", async (t) => {
+  it("routes $glm-cc:rescue through the built-in rescue subagent, the companion task runtime, and the fake Claude CLI", async (t) => {
     if (!codexAvailable()) {
       t.skip("codex CLI is not available in this environment");
       return;
@@ -1025,7 +1025,7 @@ describe("Codex rescue-skill E2E", () => {
 
     const testEnv = createEnvironment();
     const taskPrompt = "codex-rescue-e2e foreground delay=10";
-    const userRequest = "$cc:rescue --wait say hello from codex e2e";
+    const userRequest = "$glm-cc:rescue --wait say hello from codex e2e";
     const provider = startMockProvider({
       taskPrompt,
       userRequest,
@@ -1087,7 +1087,7 @@ describe("Codex rescue-skill E2E", () => {
     }
   });
 
-  it("defaults $cc:rescue without execution flags to the foreground companion path", async (t) => {
+  it("defaults $glm-cc:rescue without execution flags to the foreground companion path", async (t) => {
     if (!codexAvailable()) {
       t.skip("codex CLI is not available in this environment");
       return;
@@ -1095,7 +1095,7 @@ describe("Codex rescue-skill E2E", () => {
 
     const testEnv = createEnvironment();
     const taskPrompt = "codex-rescue-e2e default-foreground delay=10";
-    const userRequest = "$cc:rescue say hello from codex e2e without flags";
+    const userRequest = "$glm-cc:rescue say hello from codex e2e without flags";
     const provider = startMockProvider({
       taskPrompt,
       userRequest,
@@ -1153,7 +1153,7 @@ describe("Codex rescue-skill E2E", () => {
 
     const testEnv = createEnvironment();
     const taskPrompt = "codex-rescue-e2e multiline delay=10";
-    const userRequest = "$cc:rescue --wait /simplify";
+    const userRequest = "$glm-cc:rescue --wait /simplify";
     const provider = startMockProvider({
       taskPrompt,
       userRequest,
@@ -1194,7 +1194,7 @@ describe("Codex rescue-skill E2E", () => {
 
     const testEnv = createEnvironment();
     const taskPrompt = "codex-rescue-e2e builtin-agent delay=10";
-    const userRequest = "$cc:rescue --builtin-agent --wait say hello from codex e2e";
+    const userRequest = "$glm-cc:rescue --builtin-agent --wait say hello from codex e2e";
     const provider = startMockProvider({
       taskPrompt,
       userRequest,
@@ -1251,7 +1251,7 @@ describe("Codex rescue-skill E2E", () => {
 
     const testEnv = createEnvironment();
     const initialTaskPrompt = "codex-rescue-e2e builtin-agent initial delay=10";
-    const initialRequest = "$cc:rescue --builtin-agent --wait say hello from codex e2e";
+    const initialRequest = "$glm-cc:rescue --builtin-agent --wait say hello from codex e2e";
     let provider = startMockProvider({
       taskPrompt: initialTaskPrompt,
       userRequest: initialRequest,
@@ -1285,7 +1285,7 @@ describe("Codex rescue-skill E2E", () => {
 
     const followupTaskPrompt = "only fix the quoting issue and keep everything else";
     const followupRequest =
-      "$cc:rescue --builtin-agent --wait --resume only fix the quoting issue and keep everything else";
+      "$glm-cc:rescue --builtin-agent --wait --resume only fix the quoting issue and keep everything else";
     provider = startMockProvider({
       taskPrompt: followupTaskPrompt,
       userRequest: followupRequest,
@@ -1337,36 +1337,36 @@ describe("Codex rescue-skill E2E", () => {
     {
       name: "a slash-style rescue request",
       taskPrompt: "/simplify make the output compact",
-      userRequest: "$cc:rescue --builtin-agent --wait /simplify make the output compact",
+      userRequest: "$glm-cc:rescue --builtin-agent --wait /simplify make the output compact",
     },
     {
       name: "a quoted literal rescue request",
       taskPrompt: "return exactly 'foo \"bar\" baz'",
-      userRequest: "$cc:rescue --builtin-agent --wait return exactly 'foo \"bar\" baz'",
+      userRequest: "$glm-cc:rescue --builtin-agent --wait return exactly 'foo \"bar\" baz'",
     },
     {
       name: "a multiline rescue request",
       taskPrompt: "output exactly:\nline 1\n\nline 2\nline 3",
       userRequest:
-        "$cc:rescue --builtin-agent --wait output exactly:\nline 1\n\nline 2\nline 3",
+        "$glm-cc:rescue --builtin-agent --wait output exactly:\nline 1\n\nline 2\nline 3",
     },
     {
       name: "a mixed-language rescue request",
       taskPrompt: "한국어 2줄 + English 1 line 형식으로 답해줘",
       userRequest:
-        "$cc:rescue --builtin-agent --wait 한국어 2줄 + English 1 line 형식으로 답해줘",
+        "$glm-cc:rescue --builtin-agent --wait 한국어 2줄 + English 1 line 형식으로 답해줘",
     },
     {
       name: "a follow-up style rescue request",
       taskPrompt: "keep going from the last fix and make it clean",
       userRequest:
-        "$cc:rescue --builtin-agent --wait keep going from the last fix and make it clean",
+        "$glm-cc:rescue --builtin-agent --wait keep going from the last fix and make it clean",
     },
     {
       name: "an ambiguous rescue request",
       taskPrompt: "take care of the thing from earlier",
       userRequest:
-        "$cc:rescue --builtin-agent --wait take care of the thing from earlier",
+        "$glm-cc:rescue --builtin-agent --wait take care of the thing from earlier",
     },
   ]) {
     it(`preserves ${scenario.name} through the experimental built-in path`, async (t) => {
@@ -1426,7 +1426,7 @@ describe("Codex rescue-skill E2E", () => {
 });
 
 describe("Codex direct-skill E2E", () => {
-  it("uses fallback-installed cc-review wrappers when plugin/install is unavailable", async (t) => {
+  it("uses fallback-installed glm-cc-review wrappers when plugin/install is unavailable", async (t) => {
     if (!codexAvailable()) {
       t.skip("codex CLI is not available in this environment");
       return;
@@ -1445,11 +1445,11 @@ describe("Codex direct-skill E2E", () => {
     const fallbackCodex = createMethodNotFoundCodex(testEnv);
     installPluginWithEnv(testEnv, fallbackCodex.env);
     assert.ok(
-      fs.existsSync(path.join(testEnv.codexHome, "skills", "cc-review", "SKILL.md")),
-      "fallback install should create a Codex-native cc-review wrapper"
+      fs.existsSync(path.join(testEnv.codexHome, "skills", "glm-cc-review", "SKILL.md")),
+      "fallback install should create a Codex-native glm-cc-review wrapper"
     );
 
-    const userRequest = "$cc:review --wait --scope working-tree --model haiku";
+    const userRequest = "$glm-cc:review --wait --scope working-tree --model haiku";
     const provider = startDirectSkillProvider({
       userRequest,
       expectedNeedles: ["Claude Code Review"],
@@ -1480,7 +1480,7 @@ describe("Codex direct-skill E2E", () => {
     }
   });
 
-  it("uses the installed plugin review skill without running $cc:setup first", async (t) => {
+  it("uses the installed plugin review skill without running $glm-cc:setup first", async (t) => {
     if (!codexAvailable()) {
       t.skip("codex CLI is not available in this environment");
       return;
@@ -1498,7 +1498,7 @@ describe("Codex direct-skill E2E", () => {
 
     installPlugin(testEnv);
 
-    const userRequest = "$cc:review --wait --scope working-tree --model haiku";
+    const userRequest = "$glm-cc:review --wait --scope working-tree --model haiku";
     const provider = startDirectSkillProvider({
       userRequest,
       expectedNeedles: ["Claude Code Review"],
@@ -1530,7 +1530,7 @@ describe("Codex direct-skill E2E", () => {
     }
   });
 
-  it("routes $cc:review --wait through the companion review command with forwarded scope and model", async (t) => {
+  it("routes $glm-cc:review --wait through the companion review command with forwarded scope and model", async (t) => {
     if (!codexAvailable()) {
       t.skip("codex CLI is not available in this environment");
       return;
@@ -1546,7 +1546,7 @@ describe("Codex direct-skill E2E", () => {
       "utf8"
     );
 
-    const userRequest = "$cc:review --wait --scope working-tree --model haiku";
+    const userRequest = "$glm-cc:review --wait --scope working-tree --model haiku";
     const provider = startDirectSkillProvider({
       userRequest,
       expectedNeedles: ["Claude Code Review"],
@@ -1580,7 +1580,7 @@ describe("Codex direct-skill E2E", () => {
     }
   });
 
-  it("routes $cc:adversarial-review --wait through the companion command with focus text", async (t) => {
+  it("routes $glm-cc:adversarial-review --wait through the companion command with focus text", async (t) => {
     if (!codexAvailable()) {
       t.skip("codex CLI is not available in this environment");
       return;
@@ -1597,7 +1597,7 @@ describe("Codex direct-skill E2E", () => {
     );
 
     const userRequest =
-      "$cc:adversarial-review --wait --scope working-tree --model haiku focus on race conditions";
+      "$glm-cc:adversarial-review --wait --scope working-tree --model haiku focus on race conditions";
     const provider = startDirectSkillProvider({
       userRequest,
       expectedNeedles: ["Claude Code Adversarial Review"],
@@ -1635,14 +1635,14 @@ describe("Codex direct-skill E2E", () => {
     }
   });
 
-  it("routes $cc:setup --enable-review-gate through the json probe then final setup command", async (t) => {
+  it("routes $glm-cc:setup --enable-review-gate through the json probe then final setup command", async (t) => {
     if (!codexAvailable()) {
       t.skip("codex CLI is not available in this environment");
       return;
     }
 
     const testEnv = createEnvironment();
-    const userRequest = "$cc:setup --enable-review-gate";
+    const userRequest = "$glm-cc:setup --enable-review-gate";
     const provider = startDirectSkillProvider({
       userRequest,
       expectedNeedles: ["Claude Code Setup"],
@@ -1674,14 +1674,14 @@ describe("Codex direct-skill E2E", () => {
     }
   });
 
-  it("auto-installs hooks during $cc:setup when the json probe reports they are missing", async (t) => {
+  it("auto-installs hooks during $glm-cc:setup when the json probe reports they are missing", async (t) => {
     if (!codexAvailable()) {
       t.skip("codex CLI is not available in this environment");
       return;
     }
 
     const testEnv = createEnvironment();
-    const userRequest = "$cc:setup";
+    const userRequest = "$glm-cc:setup";
     const provider = startDirectSkillProvider({
       userRequest,
       expectedNeedles: ["Claude Code Setup"],
@@ -1713,14 +1713,14 @@ describe("Codex direct-skill E2E", () => {
     }
   });
 
-  it("auto-installs hooks during $cc:setup --enable-review-gate when the json probe reports they are missing", async (t) => {
+  it("auto-installs hooks during $glm-cc:setup --enable-review-gate when the json probe reports they are missing", async (t) => {
     if (!codexAvailable()) {
       t.skip("codex CLI is not available in this environment");
       return;
     }
 
     const testEnv = createEnvironment();
-    const userRequest = "$cc:setup --enable-review-gate";
+    const userRequest = "$glm-cc:setup --enable-review-gate";
     const provider = startDirectSkillProvider({
       userRequest,
       expectedNeedles: ["Claude Code Setup"],

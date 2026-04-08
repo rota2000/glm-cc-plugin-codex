@@ -32,7 +32,7 @@ const UNREAD_HOOK = path.join(
   "hooks",
   "unread-result-hook.mjs"
 );
-const PLUGIN_CONFIG_BLOCK = '[plugins."cc@local-plugins"]\nenabled = true\n';
+const PLUGIN_CONFIG_BLOCK = '[plugins."glm-cc@local-plugins"]\nenabled = true\n';
 
 function createFakeClaudeBinary(binDir) {
   const claudePath = path.join(binDir, "claude");

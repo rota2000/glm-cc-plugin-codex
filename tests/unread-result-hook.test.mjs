@@ -15,7 +15,7 @@ const PROJECT_ROOT = path.resolve(
   fileURLToPath(new URL("../", import.meta.url))
 );
 const HOOK_SCRIPT = path.join(PROJECT_ROOT, "hooks", "unread-result-hook.mjs");
-const PLUGIN_CONFIG_BLOCK = '[plugins."cc@local-plugins"]\nenabled = true\n';
+const PLUGIN_CONFIG_BLOCK = '[plugins."glm-cc@local-plugins"]\nenabled = true\n';
 
 function createEnv() {
   const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), "claude-unread-hook-"));
@@ -411,7 +411,7 @@ test("skips explicit status/result prompts and viewed jobs", () => {
       hook_event_name: "UserPromptSubmit",
       cwd: testEnv.workspaceDir,
       session_id: "session-a",
-      prompt: "$cc:status",
+      prompt: "$glm-cc:status",
     });
     assert.equal(explicitOutput, "");
     assert.equal(readJob(testEnv, "task-b").notifiedAt, undefined);

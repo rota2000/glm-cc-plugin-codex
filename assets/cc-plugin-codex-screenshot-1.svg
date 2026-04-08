@@ -102,7 +102,7 @@
 
   <!-- ============ FEATURE CARDS ============ -->
 
-  <!-- Card 1: $cc:review -->
+  <!-- Card 1: $glm-cc:review -->
   <g filter="url(#cardSh)">
     <rect x="64" y="228" width="416" height="310" rx="20" fill="#12122A"/>
   </g>
@@ -116,7 +116,7 @@
     <line x1="30" y1="30" x2="40" y2="40" stroke="#7B39FE" stroke-width="3" stroke-linecap="round"/>
     <path d="M16 16l8 8" stroke="#7B39FE" stroke-width="2" stroke-linecap="round" opacity=".5"/>
   </g>
-  <text x="150" y="290" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="28" font-weight="700" fill="#FFFFFF">$cc:review</text>
+  <text x="150" y="290" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="28" font-weight="700" fill="#FFFFFF">$glm-cc:review</text>
 
   <text x="96" y="336" font-family="Inter, SF Pro Display, -apple-system, system-ui, sans-serif" font-size="17" fill="#B0B0C8">Run a standard Claude Code review on</text>
   <text x="96" y="360" font-family="Inter, SF Pro Display, -apple-system, system-ui, sans-serif" font-size="17" fill="#B0B0C8">your current working tree or branch diff.</text>
@@ -125,12 +125,12 @@
   <!-- Example usage -->
   <rect x="88" y="420" width="368" height="36" rx="8" fill="#0A0A18"/>
   <text x="104" y="444" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="14" fill="#7B39FE">$</text>
-  <text x="118" y="444" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="14" fill="#D0D0E0">$cc:review --base main</text>
+  <text x="118" y="444" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="14" fill="#D0D0E0">$glm-cc:review --base main</text>
 
   <!-- Usage args -->
   <text x="96" y="494" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="12" fill="#666680">--wait  --background  --base  --scope  --model</text>
 
-  <!-- Card 2: $cc:adversarial-review -->
+  <!-- Card 2: $glm-cc:adversarial-review -->
   <g filter="url(#cardSh)">
     <rect x="512" y="228" width="416" height="310" rx="20" fill="#12122A"/>
   </g>
@@ -143,7 +143,7 @@
     <line x1="20" y1="18" x2="20" y2="28" stroke="#E040FB" stroke-width="3" stroke-linecap="round"/>
     <circle cx="20" cy="33" r="1.5" fill="#E040FB"/>
   </g>
-  <text x="598" y="290" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="24" font-weight="700" fill="#FFFFFF">$cc:adversarial-review</text>
+  <text x="598" y="290" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="24" font-weight="700" fill="#FFFFFF">$glm-cc:adversarial-review</text>
 
   <text x="544" y="336" font-family="Inter, SF Pro Display, -apple-system, system-ui, sans-serif" font-size="17" fill="#B0B0C8">Challenge design choices, assumptions,</text>
   <text x="544" y="360" font-family="Inter, SF Pro Display, -apple-system, system-ui, sans-serif" font-size="17" fill="#B0B0C8">and tradeoffs before you ship.</text>
@@ -151,11 +151,11 @@
 
   <rect x="536" y="420" width="368" height="36" rx="8" fill="#0A0A18"/>
   <text x="552" y="444" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="14" fill="#E040FB">$</text>
-  <text x="566" y="444" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="14" fill="#D0D0E0">$cc:adversarial-review</text>
+  <text x="566" y="444" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="14" fill="#D0D0E0">$glm-cc:adversarial-review</text>
 
   <text x="544" y="494" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="12" fill="#666680">--wait  --background  --base  --scope  --model  [focus]</text>
 
-  <!-- Card 3: $cc:rescue -->
+  <!-- Card 3: $glm-cc:rescue -->
   <g filter="url(#cardSh)">
     <rect x="960" y="228" width="416" height="310" rx="20" fill="#12122A"/>
   </g>
@@ -166,7 +166,7 @@
   <g transform="translate(992, 262)">
     <path d="M32 8a14 14 0 0 0-18 18l-8 8 6 6 8-8a14 14 0 0 0 18-18l-6 6-4 0 0-4z" fill="none" stroke="#00BCD4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
   </g>
-  <text x="1046" y="290" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="28" font-weight="700" fill="#FFFFFF">$cc:rescue</text>
+  <text x="1046" y="290" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="28" font-weight="700" fill="#FFFFFF">$glm-cc:rescue</text>
 
   <text x="992" y="336" font-family="Inter, SF Pro Display, -apple-system, system-ui, sans-serif" font-size="17" fill="#B0B0C8">Delegate substantial implementation or</text>
   <text x="992" y="360" font-family="Inter, SF Pro Display, -apple-system, system-ui, sans-serif" font-size="17" fill="#B0B0C8">debugging work to Claude Code.</text>
@@ -174,7 +174,7 @@
 
   <rect x="984" y="420" width="368" height="36" rx="8" fill="#0A0A18"/>
   <text x="1000" y="444" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="14" fill="#00BCD4">$</text>
-  <text x="1014" y="444" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="14" fill="#D0D0E0">$cc:rescue fix the failing test</text>
+  <text x="1014" y="444" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="14" fill="#D0D0E0">$glm-cc:rescue fix the failing test</text>
 
   <text x="992" y="494" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="12" fill="#666680">--background  --wait  --resume  --write  --model  --effort</text>
 
@@ -197,7 +197,7 @@
   <!-- Terminal content -->
   <!-- Line 1: review command -->
   <text x="96" y="640" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="15" fill="#7B39FE">&#x276F;</text>
-  <text x="116" y="640" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="15" fill="#E6EDF3">$cc:review --background</text>
+  <text x="116" y="640" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="15" fill="#E6EDF3">$glm-cc:review --background</text>
   <!-- Line 2: output -->
   <text x="116" y="666" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="15" fill="#3FB950">&#x2713;</text>
   <text x="136" y="666" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="15" fill="#8B949E">Background job started:</text>
@@ -205,7 +205,7 @@
 
   <!-- Line 3: status command -->
   <text x="96" y="700" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="15" fill="#7B39FE">&#x276F;</text>
-  <text x="116" y="700" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="15" fill="#E6EDF3">$cc:status</text>
+  <text x="116" y="700" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="15" fill="#E6EDF3">$glm-cc:status</text>
   <!-- Line 4: status output -->
   <text x="116" y="726" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="15" fill="#FFA657">&#x25CF;</text>
   <text x="136" y="726" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="15" fill="#8B949E">task-a1b2c3</text>
@@ -215,7 +215,7 @@
 
   <!-- Line 5: result command -->
   <text x="96" y="760" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="15" fill="#7B39FE">&#x276F;</text>
-  <text x="116" y="760" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="15" fill="#E6EDF3">$cc:result</text>
+  <text x="116" y="760" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="15" fill="#E6EDF3">$glm-cc:result</text>
   <!-- Line 6: result output -->
   <text x="116" y="786" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="15" fill="#3FB950">&#x2713;</text>
   <text x="136" y="786" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="15" fill="#8B949E">Review complete.</text>
@@ -227,16 +227,16 @@
 
   <text x="760" y="648" font-family="Inter, SF Pro Display, -apple-system, system-ui, sans-serif" font-size="16" font-weight="600" fill="#B0B0C8">Job management</text>
 
-  <text x="760" y="684" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="14" fill="#7B39FE">$cc:status</text>
+  <text x="760" y="684" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="14" fill="#7B39FE">$glm-cc:status</text>
   <text x="920" y="684" font-family="Inter, -apple-system, system-ui, sans-serif" font-size="14" fill="#666680">Live progress of running jobs</text>
 
-  <text x="760" y="714" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="14" fill="#7B39FE">$cc:result</text>
+  <text x="760" y="714" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="14" fill="#7B39FE">$glm-cc:result</text>
   <text x="920" y="714" font-family="Inter, -apple-system, system-ui, sans-serif" font-size="14" fill="#666680">Stored output from finished jobs</text>
 
-  <text x="760" y="744" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="14" fill="#7B39FE">$cc:cancel</text>
+  <text x="760" y="744" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="14" fill="#7B39FE">$glm-cc:cancel</text>
   <text x="920" y="744" font-family="Inter, -apple-system, system-ui, sans-serif" font-size="14" fill="#666680">Stop an active background job</text>
 
-  <text x="760" y="774" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="14" fill="#7B39FE">$cc:setup</text>
+  <text x="760" y="774" font-family="SF Mono, Fira Code, Menlo, monospace" font-size="14" fill="#7B39FE">$glm-cc:setup</text>
   <text x="920" y="774" font-family="Inter, -apple-system, system-ui, sans-serif" font-size="14" fill="#666680">Verify install and review-gate state</text>
 
   <!-- ============ FOOTER ============ -->

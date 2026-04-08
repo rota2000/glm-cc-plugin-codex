@@ -6,7 +6,7 @@ user-invocable: false
 
 # Claude Code Runtime
 
-Use this skill only inside the rescue forwarding worker spawned by `$cc:rescue`.
+Use this skill only inside the rescue forwarding worker spawned by `$glm-cc:rescue`.
 This skill owns execution and routing. It does not own prompt rewriting beyond deciding when to call `task-prompt-shaping`.
 
 Primary helper:
@@ -34,7 +34,7 @@ Routing controls:
 - Leave model unset by default. Add `--model` only when the user explicitly asks for one.
 - `--view-state on-success` means the user will see this companion result in the current turn, so the companion may mark it viewed on success.
 - `--view-state defer` means the parent is not waiting, so the companion must leave the result unread until the user explicitly checks it.
-- `--owner-session-id <session-id>` is an internal parent-session routing control. Preserve it when present so tracked jobs remain visible to the parent session's `$cc:status` / `$cc:result`.
+- `--owner-session-id <session-id>` is an internal parent-session routing control. Preserve it when present so tracked jobs remain visible to the parent session's `$glm-cc:status` / `$glm-cc:result`.
 - `--quiet-progress` suppresses companion stderr progress output so the rescue forwarder can return only the final stdout in foreground mode. Preserve it when present.
 - If the free-text task begins with `/`, treat that slash command as literal Claude Code task text to forward unchanged. Do not execute it as a local Codex slash command or answer it inline.
 - If the forwarded request includes `--resume` or `--resume-last`, continue the latest tracked Claude Code task.
@@ -48,4 +48,4 @@ Task defaults:
 - Preserve the user's task text apart from stripping routing flags.
 - Return the stdout of the `task` command exactly as-is.
 - Do not poll status, fetch results, cancel jobs, or add commentary after the companion output.
-- If the companion reports missing setup or authentication, tell the user to run `$cc:setup`.
+- If the companion reports missing setup or authentication, tell the user to run `$glm-cc:setup`.

@@ -10,15 +10,15 @@
 
 - Add fallback `cc-*` skill and prompt wrappers only when Codex's official `plugin/install` path is unavailable.
 - Remove stale managed fallback wrappers after official install succeeds again and during uninstall/self-cleanup.
-- Clarify that marketplace-style installs which bypass the installer should run `$cc:setup` once to install hooks.
+- Clarify that marketplace-style installs which bypass the installer should run `$glm-cc:setup` once to install hooks.
 - Stabilize the concurrent polling integration assertion used in release verification.
 
 ## v1.0.1
 
 - Install and uninstall through Codex app-server when available, with safe fallback activation on unsupported builds.
-- Remove the global `cc-rescue` agent and keep only managed Codex hooks outside the plugin directory.
+- Remove the global `glm-cc-rescue` agent and keep only managed Codex hooks outside the plugin directory.
 - Switch rescue to the built-in forwarding subagent path and harden hook self-clean behavior.
-- Auto-install missing hooks during `$cc:setup`.
+- Auto-install missing hooks during `$glm-cc:setup`.
 - Clarify background unread-result nudges and the hooks-only global state model in the README.
 
 ## v1.0.0

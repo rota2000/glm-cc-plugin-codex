@@ -16,13 +16,13 @@ import { resolveCodexHome } from "./lib/codex-paths.mjs";
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const PACKAGE_ROOT = path.resolve(SCRIPT_DIR, "..");
 const CODEX_HOME = resolveCodexHome();
-const INSTALL_DIR = path.join(CODEX_HOME, "plugins", "cc");
+const INSTALL_DIR = path.join(CODEX_HOME, "plugins", "glm-cc");
 const CACHE_DIR = path.join(
   CODEX_HOME,
   "plugins",
   "cache",
   "local-plugins",
-  "cc",
+  "glm-cc",
   "local"
 );
 const INCLUDED_PATHS = [
@@ -43,7 +43,7 @@ const INCLUDED_PATHS = [
 ];
 
 function usage() {
-  console.error("Usage: cc-plugin-codex <install|update|uninstall>");
+  console.error("Usage: glm-cc-plugin-codex <install|update|uninstall>");
   process.exit(1);
 }
 
@@ -93,7 +93,7 @@ function stageInstall(sourceRoot, installDir) {
 
   const stagingParent = path.dirname(installDir);
   fs.mkdirSync(stagingParent, { recursive: true });
-  const stagingDir = fs.mkdtempSync(path.join(stagingParent, ".cc-staging-"));
+  const stagingDir = fs.mkdtempSync(path.join(stagingParent, ".glm-cc-staging-"));
 
   try {
     copyDistribution(sourceRoot, stagingDir);

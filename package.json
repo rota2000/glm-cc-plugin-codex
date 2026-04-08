@@ -1,21 +1,21 @@
 {
-  "name": "cc-plugin-codex",
+  "name": "glm-cc-plugin-codex",
   "version": "1.0.3",
-  "description": "Claude Code Plugin for Codex by Sendbird",
+  "description": "GLM-aware Claude Code Plugin for Codex by Sendbird",
   "type": "module",
   "author": {
     "name": "Sendbird, Inc.",
     "email": "jin.ku@sendbird.com",
     "url": "https://sendbird.com/"
   },
-  "homepage": "https://github.com/sendbird/cc-plugin-codex",
+  "homepage": "https://github.com/rota2000/glm-cc-plugin-codex",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sendbird/cc-plugin-codex.git"
+    "url": "git+https://github.com/rota2000/glm-cc-plugin-codex.git"
   },
   "bin": "scripts/installer-cli.mjs",
   "bugs": {
-    "url": "https://github.com/sendbird/cc-plugin-codex/issues"
+    "url": "https://github.com/rota2000/glm-cc-plugin-codex/issues"
   },
   "license": "Apache-2.0",
   "publishConfig": {

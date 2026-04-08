@@ -12,6 +12,11 @@ import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { resolvePluginRuntimeRoot } from "./codex-paths.mjs";
+import {
+  buildGlmClaudeEnv,
+  DEFAULT_GLM_MODEL,
+  getGlmAuthStatus,
+} from "./glm-env.mjs";
 import { getProcessIdentity, validateProcessIdentity } from "./process.mjs";
 
 const CLAUDE_BIN = "claude";
@@ -88,24 +93,7 @@ export function getClaudeAvailability(cwd) {
 }
 
 export function getClaudeAuthStatus(cwd) {
-  if (process.env.ANTHROPIC_API_KEY) {
-    return { available: true, loggedIn: true, detail: "API key configured" };
-  }
-  try {
-    const result = spawnSync(CLAUDE_BIN, ["auth", "status"], {
-      cwd,
-      encoding: "utf8",
-      timeout: 10_000,
-    });
-    if (result.status !== 0) throw new Error("not authenticated");
-    return { available: true, loggedIn: true, detail: "authenticated" };
-  } catch {
-    return {
-      available: true,
-      loggedIn: false,
-      detail: "not authenticated — run `claude auth login`",
-    };
-  }
+  return getGlmAuthStatus();
 }
 
 // ---------------------------------------------------------------------------
@@ -433,6 +421,7 @@ export function cleanupSandboxSettings(filePath) {
 // ---------------------------------------------------------------------------
 
 export const MODEL_ALIASES = new Map([
+  ["glm", DEFAULT_GLM_MODEL],
   ["sonnet", "claude-sonnet-4-6"],
   ["haiku", "claude-haiku-4-5"],
 ]);
@@ -535,12 +524,19 @@ export async function runClaudeTurn(cwd, prompt, options = {}) {
     outputFormat: "stream-json",
     ...options,
   });
+  const glmEnv = buildGlmClaudeEnv({
+    model: resolveModel(options.model) ?? DEFAULT_GLM_MODEL,
+  });
 
   return new Promise((resolve, reject) => {
     const proc = spawn(CLAUDE_BIN, args, {
       cwd,
       detached: true, // new process group for safe cancellation
       stdio: ["ignore", "pipe", "pipe"], // stdin ignored — prompt is passed as CLI arg
+      env: {
+        ...process.env,
+        ...glmEnv.env,
+      },
     });
 
     let pidIdentity = null;

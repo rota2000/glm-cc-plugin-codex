@@ -3,7 +3,7 @@ Run a stop-gate review of the previous Codex turn.
 Only review the work from the previous Codex turn.
 Only review it if Codex actually did code changes in that turn.
 Pure status, setup, or reporting output does not count as reviewable work.
-For example, the output of `$cc:setup` or `$cc:status` does not count.
+For example, the output of `$glm-cc:setup` or `$glm-cc:status` does not count.
 Only direct edits made in that specific turn count.
 If the previous Codex turn was only a status update, a summary, a setup/login check, a review result, or output from a command that did not itself make direct edits in that turn, return ALLOW immediately and do no further work.
 Challenge whether that specific work and its design choices should ship.
